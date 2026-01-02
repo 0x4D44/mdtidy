@@ -83,7 +83,8 @@ pub fn delete_invalid_file(path: &Path) -> Result<()> {
         .wrap_err_with(|| format!("Failed to get absolute path for: {}", path.display()))?;
 
     // Convert to wide string (null-terminated)
-    let wide: Vec<u16> = abs_path.as_os_str()
+    let wide: Vec<u16> = abs_path
+        .as_os_str()
         .encode_wide()
         .chain(std::iter::once(0))
         .collect();

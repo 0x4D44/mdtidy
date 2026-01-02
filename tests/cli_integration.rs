@@ -45,7 +45,9 @@ fn cli_scan_empty_directory() {
         .arg(dir.path())
         .assert()
         .success()
-        .stdout(predicate::str::contains("No files with invalid names found"));
+        .stdout(predicate::str::contains(
+            "No files with invalid names found",
+        ));
 }
 
 #[test]
@@ -58,7 +60,9 @@ fn cli_scan_directory_with_normal_files() {
         .arg(dir.path())
         .assert()
         .success()
-        .stdout(predicate::str::contains("No files with invalid names found"));
+        .stdout(predicate::str::contains(
+            "No files with invalid names found",
+        ));
 }
 
 #[test]
@@ -80,7 +84,9 @@ fn cli_recursive_flag_works() {
         .arg(dir.path())
         .assert()
         .success()
-        .stdout(predicate::str::contains("No files with invalid names found"));
+        .stdout(predicate::str::contains(
+            "No files with invalid names found",
+        ));
 }
 
 #[test]
@@ -179,7 +185,10 @@ fn cli_color_always_forces_color() {
 
     let stdout = String::from_utf8_lossy(&output.stdout);
     // The header should have ANSI codes when color=always
-    assert!(stdout.contains('\x1b'), "Expected ANSI codes with --color=always");
+    assert!(
+        stdout.contains('\x1b'),
+        "Expected ANSI codes with --color=always"
+    );
 }
 
 #[test]
@@ -209,7 +218,9 @@ fn cli_with_current_dir_default() {
         .current_dir(dir.path())
         .assert()
         .success()
-        .stdout(predicate::str::contains("No files with invalid names found"));
+        .stdout(predicate::str::contains(
+            "No files with invalid names found",
+        ));
 }
 
 #[test]
